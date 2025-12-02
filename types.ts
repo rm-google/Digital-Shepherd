@@ -7,6 +7,7 @@ export interface Message {
   id: string;
   role: Role;
   content: string;
+  image?: string;
   timestamp: number;
 }
 

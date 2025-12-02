@@ -58,12 +58,13 @@ const ChatInterface: React.FC = () => {
     }
 
     try {
-      const responseText = await sendMessageToShepherd(userMessage.content, messages);
+      const response = await sendMessageToShepherd(userMessage.content, messages);
       
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: Role.MODEL,
-        content: responseText,
+        content: response.text,
+        image: response.image,
         timestamp: Date.now(),
       };
       
@@ -93,9 +94,13 @@ const ChatInterface: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-stone-50 overflow-hidden">
+    <div className="flex flex-col h-screen bg-stone-50 overflow-hidden relative">
+      {/* Subtle Background for Chat - lighter and less distracting than welcome screen */}
+      <div className="absolute top-[-30%] left-[-20%] w-[80vw] h-[80vw] bg-warm-100/30 rounded-full blur-[100px] animate-pulse-slower mix-blend-multiply filter pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-20%] w-[70vw] h-[70vw] bg-sky-50/50 rounded-full blur-[120px] animate-pulse-slower mix-blend-multiply filter pointer-events-none" style={{ animationDelay: '5s' }} />
+
       {/* Header */}
-      <header className="flex-none px-6 py-4 bg-white/80 backdrop-blur-md border-b border-stone-100 z-10 flex justify-between items-center">
+      <header className="flex-none px-6 py-4 bg-white/60 backdrop-blur-md border-b border-stone-100 z-10 flex justify-between items-center relative">
         <div className="flex items-center gap-3">
              <svg 
             xmlns="http://www.w3.org/2000/svg" 
@@ -119,7 +124,7 @@ const ChatInterface: React.FC = () => {
       </header>
 
       {/* Messages Area */}
-      <main className="flex-1 overflow-y-auto px-4 md:px-6 py-6 scroll-smooth">
+      <main className="flex-1 overflow-y-auto px-4 md:px-6 py-6 scroll-smooth z-10 relative">
         <div className="max-w-3xl mx-auto min-h-full flex flex-col justify-end">
            {messages.length === 0 && (
              <div className="flex flex-col items-center justify-center h-64 text-stone-400 animate-fade-in">
@@ -131,7 +136,7 @@ const ChatInterface: React.FC = () => {
           ))}
           {isLoading && (
             <div className="flex justify-start mb-6 animate-fade-in">
-              <div className="bg-white px-6 py-4 rounded-2xl rounded-tl-none shadow-sm border border-stone-100">
+              <div className="bg-white/90 backdrop-blur-sm px-6 py-4 rounded-2xl rounded-tl-none shadow-sm border border-stone-100">
                 <div className="flex gap-2">
                   <div className="w-2 h-2 bg-stone-400 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
                   <div className="w-2 h-2 bg-stone-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
@@ -145,8 +150,8 @@ const ChatInterface: React.FC = () => {
       </main>
 
       {/* Input Area */}
-      <footer className="flex-none p-4 md:p-6 bg-gradient-to-t from-stone-50 via-stone-50 to-transparent">
-        <div className="max-w-3xl mx-auto relative bg-white shadow-lg shadow-stone-200/50 rounded-3xl border border-stone-200 focus-within:ring-2 focus-within:ring-stone-200 focus-within:border-stone-400 transition-all">
+      <footer className="flex-none p-4 md:p-6 bg-gradient-to-t from-stone-50 via-stone-50/80 to-transparent z-10 relative">
+        <div className="max-w-3xl mx-auto relative bg-white/80 backdrop-blur-sm shadow-lg shadow-stone-200/50 rounded-3xl border border-stone-200 focus-within:ring-2 focus-within:ring-stone-200 focus-within:border-stone-400 transition-all">
           <textarea
             ref={textareaRef}
             value={input}
